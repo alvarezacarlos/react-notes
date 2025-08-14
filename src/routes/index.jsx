@@ -8,7 +8,7 @@ import {
 import Layout from "../components/Layout";
 
 // pages
-import Events from "../pages/Events";
+import EventList from "../pages/Events";
 import EventDetail from '../pages/Events/components/EventDetail'
 import Profile from '../pages/Profile'
 import LikedEvents from "../pages/Profile/components/LikedEvents";
@@ -19,7 +19,7 @@ const routesList = [
     path: "/",
     element: (
       <Layout>
-        <Events />
+        <EventList />
       </Layout>
     ),
   },
