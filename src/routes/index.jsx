@@ -7,22 +7,51 @@ import {
 
 import Layout from "../components/Layout";
 
+// pages
+import Events from "../pages/Events";
+import EventDetail from '../pages/Events/components/EventDetail'
+import Profile from '../pages/Profile'
+import LikedEvents from "../pages/Profile/components/LikedEvents";
+import MyInfo from "../pages/Profile/components/MyInfo";
+
 const routesList = [
   {
     path: "/",
     element: (
       <Layout>
-        <div>Home</div>
+        <Events />
       </Layout>
     ),
   },
   {
-    path: "/contact",
+    path: "/events/:eventId",
     element: (
       <Layout>
-        <div>Contact</div>
+        <EventDetail />
       </Layout>
     ),
+  },
+  {
+    path: "/profile",
+    element: (
+      <Layout>
+        <Profile />
+      </Layout>
+    ),
+    children: [
+      {
+        path: "",
+        element: <LikedEvents />,
+      },
+      {
+        path: "path-info",
+        element: <MyInfo />,
+      },
+    ],
+  },
+  {
+    path: "*", // Esto captura todas las rutas no definidas
+    element: <Navigate to="/" />,
   },
 ];
 
