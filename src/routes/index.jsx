@@ -1,12 +1,6 @@
 import React from "react";
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Navigate,
-} from "react-router-dom";
-
+import {createBrowserRouter, RouterProvider, Navigate} from "react-router-dom";
 import Layout from "../components/Layout";
-
 // pages
 import EventList from "../pages/Events";
 import EventDetail from '../pages/Events/components/EventDetail'

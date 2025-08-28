@@ -1,20 +1,16 @@
 import React from 'react'
-import { useState } from 'react'
-
-import eventsJSON from '../../data/events.json'
 import Events from '../../components/Events'
 
+const fetchData = async () => {
+  const API_URL = import.meta.env.VITE_TICKETMASTER_API_URL
+  const API_KEY = import.meta.env.VITE_TICKETMASTER_API_KEY
+  const response = await fetch(`${API_URL}/events.json?apikey=${API_KEY}`);
+  const data = await response.json()  
+  console.log(data)
+}
+
 const EventList = () => {
-
-  const [data] = useState(eventsJSON)
-  const { _embedded: { events }} = data
-
-  return (
-    <div>
-      Events List
-      <Events events={events}/>
-    </div>
-  )
+  console.log(fetchData())
 }
 
 export default EventList
