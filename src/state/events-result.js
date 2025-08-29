@@ -19,6 +19,8 @@ const useEventsResults = create((set) => {
         );
         const data = await response.json();
 
+        console.log(data)
+
         await set(() => ({ data }));
       } catch (error) {
         await set(() => ({ error }));

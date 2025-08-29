@@ -1,20 +1,38 @@
-import {useEffect, useMemo, useRef} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import Events from '../../components/Events'
 
 import useEventsResults from '../../state/events-result'
 
+import Paginate from '../../components/Paginate'
+
+import './Events.css'
+
+import Search from '../../components/Search'
+
 const EventList = () => {
   const { data, error, isLoading, fetchEvents } = useEventsResults()
   const events = useMemo(() => data?._embedded?.events || [], [data?._embedded?.events])
-  
+  const page = useMemo(() => data?.page || [], [data?.page])
+
+  const [searchedEvent, setSearchedEvent] = useState('');
+
   const fetchEventsRef = useRef()
   fetchEventsRef.current = fetchEvents
+
+  const onSearchEvent = (searchedText) => {
+    console.log('fetching at onSearchEvent...')
+    setSearchedEvent(searchedText)
+    fetchEvents(`&keyword=${searchedText}`)
+  }
 
   useEffect(() => {
     console.log('fetching at useEffect')
     fetchEventsRef.current()
   }, [])
 
+  const handlePageClick = ({ selected }) => {
+    fetchEvents(`&keyword=${searchedEvent}&page=${selected}`);
+  }
 
   const renderEvents = () => {
     if(isLoading){
@@ -29,11 +47,17 @@ const EventList = () => {
       return <div>There are no events</div>
     }
 
-    return <Events events={events} />
+    return <Events events={events} onSearch={onSearchEvent}  />
   }
 
-  return <div>
+  return <div className='event-list-container'>
+    <Search onSearch={onSearchEvent} />
     {renderEvents()}
+    <Paginate 
+        isLoading={isLoading} 
+        totalPages={page.totalPages} 
+        onPageClick={handlePageClick}        
+    />
   </div>
 }
 

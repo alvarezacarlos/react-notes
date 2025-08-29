@@ -1,10 +1,38 @@
 import React from 'react'
+import Card from '../../../Card'
+import { Link } from 'react-router-dom'
+
+import useLikedEvents from '../../../../hooks/useLikeEvents'
+
+import './EventItem.css'
+
+import HearthFilled from '../../../../assets/hearth-filled.png'
+import HearthUnfilled from '../../../../assets/hearth-unfilled.png'
 
 const EventItem = ({ event }) => {
+
+  const { isLikedEvent, toggleEventLike } = useLikedEvents(event.id);
+
+  const handleHearthClick = () => {    
+    toggleEventLike();
+  };
+
   return (
-    <div>
-      {event.name}
-    </div>
+    <Card>
+      <div className="event-container" >
+        {/* <img src={event.image} alt={event.title} className='event-image'/>  */}
+        <div className='event-image' style={{ backgroundImage: `url('${event?.images[0]?.url}')` }}>
+          <img src={isLikedEvent ? HearthFilled : HearthUnfilled} alt="Hearth Button" className='hearthImage' onClick={handleHearthClick} />
+        </div>
+        <div className='event-details' >
+          <h3>{event.name}</h3>
+          <p>{event.info}</p>
+          <Link to={`/events/${event.id}`}>
+            <button>Leer mas</button>
+          </Link>
+        </div>
+      </div>
+    </Card>
   )
 }
 
