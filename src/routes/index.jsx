@@ -38,7 +38,7 @@ const routesList = [
         element: <LikedEvents />,
       },
       {
-        path: "path-info",
+        path: "my-info",
         element: <MyInfo />,
       },
     ],
